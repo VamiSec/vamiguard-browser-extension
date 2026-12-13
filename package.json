@@ -1,0 +1,65 @@
+{
+  "name": "vamiguard-extension",
+  "displayName": "VamiGuard",
+  "version": "1.2.0",
+  "description": "Local protection for your AI interactions.",
+  "author": "VamiSec",
+  "scripts": {
+    "dev": "plasmo dev",
+    "build": "plasmo build",
+    "package": "plasmo package",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "onnxruntime-web": "1.30.0",
+    "pdfjs-dist": "6.4.299",
+    "plasmo": "^0.90.5",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@ianvs/prettier-plugin-sort-imports": "4.1.1",
+    "@types/chrome": "0.0.258",
+    "@types/node": "^22.20.5",
+    "@types/react": "18.2.48",
+    "@types/react-dom": "18.2.18",
+    "prettier": "3.2.4",
+    "typescript": "5.3.3",
+    "vitest": "^5.0.4"
+  },
+  "manifest": {
+    "storage": {
+      "managed_schema": "../assets/managed_schema.json"
+    },
+    "host_permissions": [
+      "https://enterprise.vamiguard.com/*",
+      "http://localhost:3000/*"
+    ],
+    "permissions": [
+      "alarms",
+      "storage",
+      "scripting",
+      "tabs",
+      "offscreen",
+      "unlimitedStorage"
+    ],
+    "content_security_policy": {
+      "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+    },
+    "web_accessible_resources": [
+      {
+        "resources": [
+          "pdfjs-dist/legacy/build/pdf.min.mjs",
+          "pdfjs-dist/legacy/build/pdf.worker.min.mjs",
+          "node_modules/onnxruntime-web/dist/ort.wasm.min.js",
+          "node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs",
+          "node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm"
+        ],
+        "matches": [
+          "https://vamiguard.invalid/*"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "companyCode": {
+      "title": "Company code",
+      "description": "The code from the Enrolment screen of the VamiGuard Enterprise console. Set it and the extension joins the company by itself.",
+      "type": "string"
+    },
+    "serverUrl": {
+      "title": "Enterprise server address",
+      "description": "Address of the VamiGuard Enterprise console, e.g. https://enterprise.vamiguard.com. Empty: the address built into the extension.",
+      "type": "string"
+    },
+    "deviceName": {
+      "title": "PC name",
+      "description": "Optional. The PC's name, shown in the console's Users & devices. The Intune script sets it to $env:COMPUTERNAME.",
+      "type": "string"
+    },
+    "userEmail": {
+      "title": "Employee work email",
+      "description": "Optional. The employee's work email. Without it, the extension asks the employee for it once (the company code stays filled in).",
+      "type": "string"
+    }
+  }
+}

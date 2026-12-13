@@ -1,0 +1,58 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# personal / drafts
+.publish.md
+.publishing.md
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# local env files
+.env
+.env.*
+!.env.example
+
+# build output
+out/
+build/
+dist/
+*.zip
+
+# plasmo
+.plasmo
+
+# typescript
+*.tsbuildinfo
+
+# editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code local state
+.claude/
+
+# media / large assets
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
